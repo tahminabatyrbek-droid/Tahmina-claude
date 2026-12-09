@@ -1,0 +1,15 @@
+{
+ "camera": "/home/user/Tahmina-claude/editorial/inbox/v01.mov",
+ "w": 1080,
+ "h": 1920,
+ "fps": 30.0,
+ "duration": 48.203991,
+ "log": "none",
+ "lag": 0.0,
+ "face": {
+  "cx": 0.3857,
+  "cy": 0.5021,
+  "top": 0.3625,
+  "chin": 0.6453
+ }
+}
