@@ -25,8 +25,7 @@ export const SENTENCES: Sentence[] = [
   {from: 43, to: 50, layout: 'head', kin: {w: 45, lines: [{t: 'ақша кетіп жатыр', w: 45}, {t: 'табыс жоқ', w: 50, accent: true}]}},
   {from: 51, to: 52, layout: 'full', kin: {w: 51, lines: [{t: 'Ал мен', w: 51}, {t: 'не істедім?', w: 52, accent: true}]}},
   {from: 53, to: 58, layout: 'split', cards: [
-    {w: 56, t: 'Мақсатты аудитория', icon: 'target', side: 'top'},
-    {w: 58, t: 'зерттедім', icon: 'check', side: 'top'}]},
+    {w: 56, t: 'Мақсатты аудитория', icon: 'target', side: 'top'}]},
   {from: 59, to: 62, layout: 'head', cards: [
     {w: 60, t: 'не мазалайды?', icon: 'spark', side: 'left'},
     {w: 61, t: 'неден қорқады?', icon: 'spark', side: 'right'}]},

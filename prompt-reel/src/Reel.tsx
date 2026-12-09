@@ -1,5 +1,12 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
+
+// Шрифттерді рендерден бұрын жүктеу (әйтпесе кейбір кадрда мәтін шықпай қалады)
+const fontHandle = delayRender('fonts');
+Promise.all([
+  new FontFace('IT', `url(${staticFile('fonts/InterTight-Bold.ttf')})`, {weight: '700'}),
+  new FontFace('IT', `url(${staticFile('fonts/InterTight-ExtraBold.ttf')})`, {weight: '800'}),
+].map((ff) => ff.load().then((l) => document.fonts.add(l)))).then(() => continueRender(fontHandle));
 import W from './words.json';
 import {SENTENCES, Sentence, Card} from './scenes';
 
@@ -12,8 +19,7 @@ const BLUE = 'linear-gradient(135deg, #60A5FA 0%, #2563EB 55%, #1E3A8A 100%)';
 const BG = 'linear-gradient(165deg, #030B1F 0%, #0B2A7A 55%, #2563EB 100%)';
 const ACCENT = 'linear-gradient(90deg, #7DB8FF 0%, #CFE4FF 100%)';
 const GLASS: React.CSSProperties = {
-  background: 'rgba(6, 16, 40, 0.55)', backdropFilter: 'blur(26px) saturate(150%)',
-  WebkitBackdropFilter: 'blur(26px) saturate(150%)', border: '1.5px solid rgba(255,255,255,0.28)',
+  background: 'linear-gradient(135deg, rgba(20, 40, 90, 0.78) 0%, rgba(6, 14, 34, 0.82) 100%)', border: '1.5px solid rgba(255,255,255,0.28)',
   boxShadow: '0 18px 50px rgba(0, 18, 70, 0.35), inset 0 1px 0 rgba(255,255,255,0.18)',
 };
 
@@ -241,7 +247,6 @@ export const Reel: React.FC = () => {
   const kinOn = s.kin && t >= wAt(s.kin.w);
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <style>{fontCss}</style>
       {s.layout === 'cta' ? (
         <>
           <Speaker zoom={1} />
@@ -251,7 +256,7 @@ export const Reel: React.FC = () => {
         <>
           <Speaker zoom={s.zoom || 1} split={s.layout === 'split'} />
           {(s.layout === 'full' || kinOn) && <Kinetic s={s} />}
-          {!kinOn && s.layout !== 'full' && <Cards s={s} top={s.layout === 'split' ? 1000 : 260} />}
+          {!kinOn && s.layout !== 'full' && <Cards s={s} top={s.layout === 'split' ? 1010 : 260} />}
           <Pill k={k} />
         </>
       )}
