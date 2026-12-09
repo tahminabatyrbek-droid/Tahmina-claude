@@ -13,7 +13,7 @@ export const SENTENCES: Sentence[] = [
   {from: 0, to: 11, layout: 'head', cards: [{w: 0, t: 'Қытай медицинасы орталығы', icon: 'spark', side: 'top'}],
     kin: {w: 8, lines: [{t: '18 млн теңге', w: 8, accent: true}, {t: 'продажа', w: 10}]}},
   {from: 12, to: 17, layout: 'head', zoom: 1.2, cards: [
-    {w: 13, t: '2080 $ жарнама', icon: 'money', side: 'left'},
+    {w: 13, t: '2079 $ жарнама', icon: 'money', side: 'left'},
     {w: 16, t: '938 лид', icon: 'users', side: 'right'}]},
   {from: 18, to: 22, layout: 'head'},
   {from: 23, to: 29, layout: 'head', zoom: 1.2, kin: {w: 27, lines: [{t: 'үнсіз', w: 27, accent: true}, {t: 'отыра береді', w: 28}]}},

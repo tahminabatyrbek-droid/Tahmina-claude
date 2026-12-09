@@ -81,7 +81,7 @@ const Pill: React.FC<{k: number}> = ({k}) => {
   const {f, fps, t} = useT();
   const s = SENTENCES[k];
   const ids = Array.from({length: s.to - s.from + 1}, (_, i) => s.from + i);
-  const shown = ids.filter((i) => t >= wAt(i));
+  const shown = ids.filter((i) => words[i].t !== '' && t >= wAt(i));
   const appear = pop(f, fps, sStart(k));
   const done = wAt(s.to) + 0.35;
   return (
@@ -203,9 +203,9 @@ const CTA: React.FC<{k: number}> = ({k}) => {
   const {f, fps, t} = useT();
   const s = SENTENCES[k];
   // жоғарғы жол: «дәл қазір сілтемеге өтіп» — сөзбе-сөз
-  const head = [s.from, s.from + 1, s.from + 2, s.from + 3];
-  const typed = words.slice(s.from + 4, s.to + 1).map((w) => w.t).join(' ');
-  const t0 = wAt(s.from + 4), t1 = wAt(s.to) + 0.45;
+  const head = [s.from, s.from + 1];
+  const typed = words.slice(s.from + 2, s.to + 1).map((w) => w.t).filter(Boolean).join(' ');
+  const t0 = wAt(s.from + 2), t1 = wAt(s.to) + 0.45;
   const n = Math.max(0, Math.min(typed.length, Math.floor(((t - t0) / (t1 - t0)) * typed.length)));
   const appear = pop(f, fps, sStart(k));
   const glow = 0.5 + 0.5 * Math.sin(t * 3);
