@@ -318,8 +318,9 @@ def cta_overlay(cv,t):
     glow=rrect(700,120,60,(255,200,87,int(70+50*math.sin(lt*6.5)) if lt>0.5 else 0))
     place(cv,glow,Wd/2,y+10,pulse*1.06,k)
     place(cv,rrect(660,112,56,(255,255,255,255)),Wd/2,y+10,pulse,k)
-    place(cv,text_sprite([("Маған жазыңыз  →",INK)],F("xb",50),shadow=False),Wd/2,y+10,pulse,k)
-    place(cv,text_sprite([("↑ Профильдегі сілтеме",(200,202,210))],F("m",32),shadow=False),Wd/2,y+115,1,eo((lt-0.3)/0.5))
+    bt=text_sprite([("WhatsApp-қа жазыңыз  →",INK)],F("xb",44),shadow=False); place(cv,bt,Wd/2+22,y+10,pulse,k)
+    place(cv,rrect(30,30,15,(37,211,102,255)),Wd/2+22-bt.width/2+40-26,y+10,pulse,k)
+    place(cv,text_sprite([("↑ Сілтемеге өтіңіз",(200,202,210))],F("m",32),shadow=False),Wd/2,y+115,1,eo((lt-0.3)/0.5))
 
 # ---------- speaker framing ----------
 PUNCH=[(T(9.06),0.06),(T(10.20),0.05),(T(14.72),0.13),(T(25.16),0.06),(T(29.36),0.07),(T(31.46),0.06),(T(35.02),0.06)]
