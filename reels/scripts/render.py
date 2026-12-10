@@ -351,7 +351,7 @@ json.dump(SFX,open("sfx.json","w"))
 # ---------- main loop ----------
 def main(only=None):
     nfr=int(DUR*FPS)
-    dec=subprocess.Popen(["ffmpeg","-v","error","-i","blurred.mp4","-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
+    dec=subprocess.Popen(["ffmpeg","-v","error","-i","graded.mp4","-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
     if only is None:
         enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{Wd}x{Ht}","-r","30","-i","-",
             "-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","video_only.mp4"],stdin=subprocess.PIPE)
