@@ -334,7 +334,9 @@ def framing(t):
     i,start=seg_index(t)
     base=[1.16,1.0,1.08,1.0,1.04,1.0,1.06,1.0,1.10,1.0,1.06,1.06,1.0,1.04][i]
     s=base+0.035*eio((t-start)/3.0)
-    if i==0: s=1.24-0.10*eo((t-start)/1.2)
+    if i==0:
+        s=1.24-0.10*eo((t-start)/1.2)
+        if t>=T(2.73): s=1.0+0.035*eio((t-T(2.73))/3.0)
     for pt,amt in PUNCH:
         if start<=pt<=t: s+=amt*eo((t-pt)/0.22)
     return s
