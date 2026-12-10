@@ -289,7 +289,7 @@ T('креативке жазамыз', 'uil', 38, WHITE, lead(36.52), 36.80, 540
 E.append(Panel(37.2, 43.30, (110, 1120, 970, 1530)))
 T('ТАЛАПТАР', 'ui', 28, CYAN, 37.35, 43.30, 170, 1175, anchor='l', track=12, anim='fade')
 E.append(Icon('check', lead(37.78), 43.30, 200, 1268, size=58))
-T('Инфода қарыз жоқ', 'xbold', 50, WHITE, lead(37.78), 43.30, 255, 1268, anchor='l', anim='fade')
+T('МФО-да қарыз жоқ', 'xbold', 50, WHITE, lead(37.78), 43.30, 255, 1268, anchor='l', anim='fade')
 E.append(Icon('check', lead(39.20), 43.30, 200, 1360, size=58))
 T('Ашық просрочка жоқ', 'xbold', 50, WHITE, lead(39.20), 43.30, 255, 1360, anchor='l', anim='fade')
 E.append(Line(lead(42.02), 43.30, 170, 1420, 740, thick=2, anchor='l'))
