@@ -21,6 +21,7 @@ def photo(name):
     if os.path.exists(p):
         im = Image.open(p).convert("RGB"); r = max(Wd * 1.12 / im.width, Ht * 1.12 / im.height)
         im = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+        if name == "trust": im = im.filter(ImageFilter.GaussianBlur(9))
         P[name] = np.array(im)
     return P[name]
 
@@ -39,7 +40,7 @@ def photo_bg(name, t, t0, t1, darken=0.45):
     if GRAD is None:
         y = np.linspace(0, 1, Ht)[:, None, None]
         GRAD = (1 - 0.55 * np.clip((y - 0.45) / 0.45, 0, 1)) * (1 - 0.5 * np.clip((0.22 - y) / 0.22, 0, 1))
-    img = img * GRAD * (1 - darken * 0.5) + np.array([6, 6, 10]) * darken
+    img = img * GRAD * (1 - darken) + np.array([8, 8, 12]) * darken
     return np.clip(img, 0, 255).astype(np.uint8)
 
 # section title cards
@@ -244,7 +245,7 @@ def sc_checkup(cv, t, t0, t1, frame):
     if ph is not None:
         a = eo((lt - 0.1) / 0.5)
         if "chk_card" not in P:
-            im = Image.fromarray(cv2.resize(ph[ph.shape[0] // 2 - int(ph.shape[1] * 0.28):ph.shape[0] // 2 + int(ph.shape[1] * 0.28)], (900, 500), interpolation=cv2.INTER_AREA)).convert("RGBA")
+            im = Image.fromarray(cv2.resize(ph[int(ph.shape[0] * 0.36) - int(ph.shape[1] * 0.28):int(ph.shape[0] * 0.36) + int(ph.shape[1] * 0.28)], (900, 500), interpolation=cv2.INTER_AREA)).convert("RGBA")
             m = rrect(900, 500, 40, (255, 255, 255, 255)).split()[3]; im.putalpha(m); P["chk_card"] = im
         place(cv, P["chk_card"], Wd / 2, 520 + 30 * (1 - a), 1, a); y0 = 860
         place(cv, label("ЧЕКАП ІШІНДЕ НЕ БАР?"), Wd / 2, 230, 1, eo(lt / 0.4))
