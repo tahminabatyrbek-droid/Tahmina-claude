@@ -1,32 +1,10 @@
-"""Builds fullface-razbor.xmind (XMind 2020+ content.json and XMind 8 content.xml) and a PNG preview."""
+"""usage: python3 make_xmind.py <tree module> <output name>
+Builds <name>.xmind (XMind 2020+ content.json and XMind 8 content.xml) and a PNG preview."""
 import json, uuid, zipfile, html, subprocess
 
-T = ("Фулфейс: таргет разбор", [
- ("1. Аудитория", [
-   ("28–35: ерте профилактика", ["Ауырсыну: «шаршаған көрінемін»", "Қорқыныш: «табиғи болмай қалады»"]),
-   ("36–50: қартаю белгілері ★ негізгі", ["Ауырсыну: бет «төмен түсіп» барады", "Қорқыныш: ауыр, қымбат, ұзақ қалпына келу"]),
-   ("25–45: іс-шара алдында", ["Той, мереке, фотосессия", "Қорқыныш: «уақытында үлгермеймін»"]),
- ]),
- ("2. Не өтпейді", ["«Әдемі боласыз», «жасарасыз»", "«Фулфейс −20%» баға жарнамасы", "Филлер мен шприцтің жақын кадрлары", "Шамадан тыс өңделген беттер"]),
- ("3. Не өтеді: сенімге себептер", [
-   "Дәрігердің өзі кадрда: біліктілігі, ұстанымы",
-   "Клиенттердің видео отзывтары",
-   ("Процесті түсіндіру", ["Консультация", "Бет анализі", "Жоспар", "Процедура", "Бақылау"]),
-   "Сертификатталған препарат, лицензия",
-   "Табиғилықты дәлелдеу: мимика сақталады",
- ]),
- ("4. Офферлер", ["«Бет анализі + жеке жоспар» консультациясы ★", "«Бір процедурада бүкіл бет»", "«Тойға 3 апта қалғанда»: маусымдық"]),
- ("5. Креатив идеялары", ["Хук: «Ерін емес, бүкіл бетіңіз шаршаған көрінсе»", "Миф/шындық", "Клиент тарихы: «3 жыл қорқып жүрдім…»", "Процесс монтажы: 15–20 сек", "Сұрақ-жауап: ауырта ма, қанша сақталады"]),
- ("6. Тыйым салынған", ["«Бұрын/кейін» фотолары", "Адамның жеке ерекшелігіне тікелей нұсқау", "«100% нәтиже», «10 жасқа жасарасыз»", "Лицензиясыз инъекция туралы жарнама"]),
- ("7. Таргет баптаулары", [
-   "Гео: қала, радиусы 10–25 км",
-   "Әйелдер 28–55 (тест: 28–35 / 36–55)",
-   "Мақсат: директ немесе лид-форма (2–3 сұрақ)",
-   "Тест: 3–4 креатив × 2 аудитория, 5–7 күн",
-   "Ретаргетинг: видеоны 50%+ көргендерге",
- ]),
- ("8. Көрсеткіштер", ["Консультацияға жазылу құны", "Процедураға келу құны", "Өтінім → консультация конверсиясы", "Төмен болса: менеджер скрипті мен жауап жылдамдығы"]),
-])
+import sys, importlib
+mod, NAME = sys.argv[1], sys.argv[2]   # e.g. tree_target fullface-target
+T = importlib.import_module(mod).T
 
 def norm(n): return (n, []) if isinstance(n, str) else (n[0], n[1])
 def js(n):
@@ -48,7 +26,7 @@ cxml = ('<?xml version="1.0" encoding="UTF-8" standalone="no"?><xmap-content xml
 man = ('<?xml version="1.0" encoding="UTF-8" standalone="no"?><manifest xmlns="urn:xmind:xmap:xmlns:manifest:1.0">'
        '<file-entry full-path="content.xml" media-type="text/xml"/><file-entry full-path="META-INF/" media-type=""/>'
        '<file-entry full-path="META-INF/manifest.xml" media-type="text/xml"/></manifest>')
-with zipfile.ZipFile("fullface-razbor.xmind", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(f"{NAME}.xmind", "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("content.json", json.dumps(content, ensure_ascii=False))
     z.writestr("metadata.json", json.dumps({"creator": {"name": "mindmap", "version": "1.0"}}))
     z.writestr("manifest.json", json.dumps({"file-entries": {"content.json": {}, "metadata.json": {}}}))
@@ -56,7 +34,7 @@ with zipfile.ZipFile("fullface-razbor.xmind", "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("META-INF/manifest.xml", man)
 
 # PNG preview: root left, branches right
-COL = ["#1E88E5", "#E8577D", "#2BB673", "#F39C12", "#8E44AD", "#E74C3C", "#16A085", "#34495E"]
+COL = ["#1E88E5", "#E8577D", "#2BB673", "#F39C12", "#8E44AD", "#E74C3C", "#16A085", "#34495E", "#00ACC1", "#6D4C41"]
 def li(n, c):
     t, ch = norm(n)
     s = f'<li><span style="border-color:{c}">{html.escape(t)}</span>'
@@ -73,6 +51,6 @@ ul{{list-style:none;margin-left:14px}}li{{margin:8px 0}}li span{{display:inline-
 </style></head><body><div class="root">{html.escape(T[0])}</div><div class="grid">{branches}</div></body></html>'''
 open("preview.html", "w").write(page)
 open("shot.js", "w").write("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:2000,height:800}});"
-  "await p.goto('file://'+process.cwd()+'/preview.html');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'fullface-razbor.png',fullPage:true});await b.close();})();")
+  "await p.goto('file://'+process.cwd()+'/preview.html');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'"+NAME+".png',fullPage:true});await b.close();})();")
 subprocess.run(["node", "shot.js"], check=True)
 print("ok")
