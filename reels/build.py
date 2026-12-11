@@ -100,10 +100,10 @@ for i, (a, b, kind) in enumerate(pieces):
     else:  # p2: floating rounded card over blurred, dimmed expert footage
         bg = (f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,scale={W}:{H},"
               f"boxblur=26:2,eq=brightness=-0.10,{GRADE}[bg]")
-        cw, ch = 840, 1260
+        cw, ch = 780, 1170
         card = (f"[1:v]scale={int(cw*1.10)}:-2,crop={cw}:{ch}:x='(iw-{cw})*(0.15+0.7*t/{D:.3f})':y='(ih-{ch})*0.5',"
                 f"format=rgba[c0];[2:v]scale={cw}:{ch},format=gray[m0];[c0][m0]alphamerge[card]")
-        ov = (f"[bg][card]overlay=x=(W-w)/2:y='150+120*exp(-t*6)':shortest=1,{GRADE},setsar=1,tpad=stop_mode=clone:stop=4[v]")
+        ov = (f"[bg][card]overlay=x=(W-w)/2:y='150+90*exp(-t*6)':shortest=1,{GRADE},setsar=1,tpad=stop_mode=clone:stop=4[v]")
         run(["ffmpeg", "-y", "-v", "error", "-i", VIDEO,
              "-loop", "1", "-t", f"{D:.3f}", "-i", P2,
              "-loop", "1", "-t", f"{D:.3f}", "-i", "cardmask.png",
@@ -127,43 +127,55 @@ run(["ffmpeg", "-y", "-v", "error", "-i", VIDEO, "-filter_complex", af, "-map", 
 
 TOTAL = sum(b - a for a, b in keep)
 
-# ---- titles (original-time windows)
-T = [("t0", 0.05, 2.24, 1550), ("t1", 4.95, 6.30, 0), ("t2", 14.02, 15.64, 0),
-     ("t3", 15.70, 19.38, 0), ("t3b", 17.70, 19.38, 0), ("t4", 29.40, 34.30, 0),
-     ("t5", 34.52, 36.30, 0), ("t6", 36.36, 38.30, 0), ("t7", 40.90, 42.30, 0),
-     ("t8", 44.25, 47.72, 0), ("t9", 51.05, 52.52, 0), ("t10", 52.54, 54.66, 0),
-     ("t11", 55.10, END, 0)]
+# ---- overlays: intro title, captions with highlighted key words, pop stickers, section badges
+from captions import CAPTIONS, STICKERS, BADGES
+OV = [("img", "titles/t0.png", 0.05, 2.24, 0, 0, 46)]
+OV += [("img", f"caps/c{i}.png", sa, sb, 0, 0, 22) for i, (sa, sb, _) in enumerate(CAPTIONS)]
+POS = {"L": (12, 560), "R": (748, 520)}
+OV += [("seq", f"stk/s{i}_seq", sa, sb, *POS[side], 0) for i, (sa, sb, _, side) in enumerate(STICKERS)]
+OV += [("seq", f"stk/b{i}_seq", sa, sb, 380, 190, 0) for i, (sa, sb, _) in enumerate(BADGES)]
 inputs, chains, last = ["-loop", "1", "-i", "grad.png"], ["[0:v][1:v]overlay=0:0:shortest=1[g0]"], "[g0]"
-for k, (tid, oa, ob, _) in enumerate(T):
+for k, (kind, path, oa, ob, x, y, rise) in enumerate(OV):
     s, e = newt(oa), newt(ob)
     d = e - s
-    inputs += ["-loop", "1", "-t", f"{d:.3f}", "-i", f"titles/{tid}.png"]
     idx = k + 2
-    chains.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d=0.28:alpha=1,fade=t=out:st={max(0,d-0.22):.3f}:d=0.22:alpha=1,"
-                  f"setpts=PTS+{s:.3f}/TB[tt{k}]")
+    if kind == "img":
+        inputs += ["-loop", "1", "-t", f"{d:.3f}", "-i", path]
+        fin = 0.28 if rise > 30 else 0.12
+        pre = f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fin}:alpha=1,"
+    else:
+        inputs += ["-framerate", str(FPS), "-i", f"{path}/f%02d.png"]
+        pre = f"[{idx}:v]format=rgba,tpad=stop_mode=clone:stop_duration={d:.3f},trim=duration={d:.3f},"
+    chains.append(pre + f"fade=t=out:st={max(0, d - 0.14):.3f}:d=0.14:alpha=1,setpts=PTS+{s:.3f}/TB[tt{k}]")
+    yexp = f"{y}+{rise}*max(0\\,1-(t-{s:.3f})/0.22)" if rise else str(y)
     nxt = f"[o{k}]"
-    chains.append(f"{last}[tt{k}]overlay=x=0:y='46*max(0\\,1-(t-{s:.3f})/0.32)':enable='between(t,{s:.3f},{e:.3f})':eof_action=pass{nxt}")
+    chains.append(f"{last}[tt{k}]overlay=x={x}:y='{yexp}':enable='between(t,{s:.3f},{e:.3f})':eof_action=pass{nxt}")
     last = nxt
 
 # ---- audio mix: music ducked by voice + SFX
-sfx_w = [newt(x) for x in (2.24, 31.12, 34.30, 38.30, 42.30, 15.70, 29.40, 36.36)]
-sfx_i = [newt(x) for x in (0.05, 14.02, 44.25, 52.54)]
-nT = len(T)
-ai = nT + 2
+sfx_w = [newt(x) for x in (2.24, 31.12, 34.30, 38.30, 42.30)]
+sfx_i = [newt(x) for x in (0.05, 14.08, 52.52)]
+sfx_p = [newt(st[0]) for st in STICKERS] + [newt(bd[0]) for bd in BADGES]
+ai = len(OV) + 2
 inputs += ["-i", f"{OUT}/voice.wav", "-i", "audio/music.wav"]
 inputs += sum([["-i", "audio/whoosh.wav"] for _ in sfx_w], [])
 inputs += sum([["-i", "audio/impact.wav"] for _ in sfx_i], [])
+inputs += sum([["-i", "audio/pop.wav"] for _ in sfx_p], [])
 v_idx, m_idx = ai, ai + 1
 a = [f"[{v_idx}:a]asplit=2[vo][key]",
      f"[{m_idx}:a]atrim=0:{TOTAL:.3f},volume=0.24,afade=t=out:st={TOTAL-2.5:.3f}:d=2.5[mraw]",
      "[mraw][key]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=400:makeup=1[mus]"]
 sl = []
+ii = m_idx + 1
 for j, t0 in enumerate(sfx_w):
-    ii = m_idx + 1 + j
-    a.append(f"[{ii}:a]volume=0.22,adelay={int(max(0,t0-0.32)*1000)}|{int(max(0,t0-0.32)*1000)}[w{j}]"); sl.append(f"[w{j}]")
+    ms = int(max(0, t0 - 0.32) * 1000)
+    a.append(f"[{ii}:a]volume=0.22,adelay={ms}|{ms}[w{j}]"); sl.append(f"[w{j}]"); ii += 1
 for j, t0 in enumerate(sfx_i):
-    ii = m_idx + 1 + len(sfx_w) + j
-    a.append(f"[{ii}:a]volume=0.28,adelay={int(t0*1000)}|{int(t0*1000)}[i{j}]"); sl.append(f"[i{j}]")
+    ms = int(t0 * 1000)
+    a.append(f"[{ii}:a]volume=0.26,adelay={ms}|{ms}[i{j}]"); sl.append(f"[i{j}]"); ii += 1
+for j, t0 in enumerate(sfx_p):
+    ms = int(t0 * 1000)
+    a.append(f"[{ii}:a]volume=0.20,adelay={ms}|{ms}[p{j}]"); sl.append(f"[p{j}]"); ii += 1
 a.append(f"[vo][mus]{''.join(sl)}amix=inputs={2+len(sl)}:normalize=0:duration=first,alimiter=limit=0.89[aout]")
 
 fc = ";".join(chains + a)
