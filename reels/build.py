@@ -55,9 +55,7 @@ for a, b in keep:
             if pa <= x + 1e-6 and y <= pb + 1e-6: kind = name
         pieces.append((x, y, kind))
 
-GRADE = ("eq=contrast=1.06:brightness=0.012:saturation=0.88:gamma=0.98,"
-         "colorbalance=rs=0.06:gs=0.02:bs=-0.06:rm=0.05:gm=0.015:bm=-0.05:rh=0.03:gh=0.01:bh=-0.035,"
-         "curves=master='0/0.03 0.5/0.5 1/0.97',vignette=PI/5.5")
+GRADE = "null"  # original colors, no grade
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -96,15 +94,15 @@ for i, (a, b, kind) in enumerate(pieces):
         vf = (f"scale=1188:2112:force_original_aspect_ratio=increase,crop=1188:2112,"   # cover 9:16 with headroom
               f"scale=w='trunc({W}*{z}/2)*2':h=-2:eval=frame,"
               f"crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})*0.5',"
-              f"eq=saturation=0.86,{GRADE},setsar=1,fps={FPS}")
+              f"{GRADE},setsar=1,fps={FPS}")
         run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", f"{D+0.3:.3f}", "-i", img,
              "-vf", vf, *ENCn, out])
     else:  # p2: floating rounded card over blurred, dimmed expert footage
         bg = (f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,scale={W}:{H},"
-              f"boxblur=26:2,eq=brightness=-0.10:saturation=0.75,{GRADE}[bg]")
+              f"boxblur=26:2,eq=brightness=-0.10,{GRADE}[bg]")
         cw, ch = 840, 1260
         card = (f"[1:v]scale={int(cw*1.10)}:-2,crop={cw}:{ch}:x='(iw-{cw})*(0.15+0.7*t/{D:.3f})':y='(ih-{ch})*0.5',"
-                f"format=rgba[c0];[2:v]scale={cw}:{ch},format=gray[m0];[c0][m0]alphamerge,eq=saturation=0.9[card]")
+                f"format=rgba[c0];[2:v]scale={cw}:{ch},format=gray[m0];[c0][m0]alphamerge[card]")
         ov = (f"[bg][card]overlay=x=(W-w)/2:y='150+120*exp(-t*6)':shortest=1,{GRADE},setsar=1,tpad=stop_mode=clone:stop=4[v]")
         run(["ffmpeg", "-y", "-v", "error", "-i", VIDEO,
              "-loop", "1", "-t", f"{D:.3f}", "-i", P2,
