@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@500;600;700;800&family=Great+Vibes&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Montserrat,sans-serif;color:#15202b}
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;
+ background:radial-gradient(900px 600px at 80% 75%,#cfe9ef 0%,transparent 70%),
+            radial-gradient(700px 500px at 10% 10%,#e6f3fb 0%,transparent 70%),
+            linear-gradient(180deg,#f7fbfd 0%,#e9f4f8 55%,#d9ecf2 100%)}
+.tooth{position:absolute;opacity:.07}
+.coin{position:absolute;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff3c4 0%,#f4c55a 30%,#d99a1f 65%,#a86d0c 100%);
+ box-shadow:inset -10px -12px 20px rgba(120,70,0,.45),inset 8px 8px 14px rgba(255,255,255,.5)}
+.coin::after{content:"$";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font:800 60% Montserrat;color:rgba(140,85,5,.55)}
+.c1{width:190px;height:190px;left:-70px;top:-40px;filter:blur(5px);font-size:150px}
+.c2{width:170px;height:170px;right:-55px;bottom:330px;filter:blur(4px);font-size:130px}
+.c3{width:90px;height:90px;right:250px;top:380px;filter:blur(2px);font-size:70px;opacity:.9}
+.author{position:absolute;top:44px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px}
+.author img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.author .h{font-size:15px;font-weight:600;color:#56707e}
+.author .n{font-size:26px;font-weight:800;line-height:1.15}
+.author .r{font-size:16px;font-weight:600;color:#405866}
+.page{position:absolute;top:56px;right:46px;background:#64727a;color:#fff;font:600 26px Montserrat;padding:10px 22px;border-radius:30px;opacity:.85}
+.niche{position:absolute;top:168px;left:50%;transform:translateX(-50%);border:2.5px solid #15202b;border-radius:12px;
+ padding:6px 56px;font:600 40px Montserrat;background:rgba(255,255,255,.55)}
+.title{position:absolute;top:236px;left:0;right:0;text-align:center;font:700 150px/1 Oswald;letter-spacing:-1px;text-transform:uppercase;color:#141a20}
+.sub{position:absolute;top:394px;left:0;right:0;text-align:center;font:700 40px Montserrat;color:#3d5563;letter-spacing:.5px}
+.sub span{color:#0f7c8c;font-weight:800}
+.stats{position:absolute;top:470px;left:70px;right:70px;height:140px;display:flex;border:3px solid #15202b;border-radius:22px;background:rgba(255,255,255,.75)}
+.stats .l{flex:1.1;display:flex;align-items:center;justify-content:center;font:700 58px Montserrat;letter-spacing:-1px}
+.stats .l b{color:#0f7c8c;font-weight:800;margin:0 14px}
+.stats .r{flex:.9;margin:-3px -3px -3px 0;border-radius:20px;background:linear-gradient(135deg,#fff6e6,#f6d8a8);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(200,140,40,.25)}
+.stats .r small{font:600 40px/1.1 Montserrat}
+.stats .r strong{font:800 56px/1.1 Montserrat}
+.card{position:absolute;left:64px;top:668px;width:640px;border-radius:26px;overflow:hidden;background:#0c0f14;
+ box-shadow:0 24px 60px rgba(10,40,60,.35);border:6px solid #fff}
+.card img{display:block;width:100%}
+.person{position:absolute;right:-60px;bottom:-300px;height:1100px;filter:drop-shadow(0 20px 30px rgba(10,40,60,.25));-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%)}
+.sign{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:400 130px 'Great Vibes',cursive;color:rgba(20,32,43,.82);
+ text-shadow:0 2px 0 rgba(255,255,255,.7)}
+
+.mid{position:absolute;left:0;right:0;text-align:center}
+.pill{position:absolute;top:168px;left:50%;transform:translateX(-50%);border:2.5px solid #15202b;border-radius:12px;padding:6px 44px;font:600 38px Montserrat;background:rgba(255,255,255,.55);white-space:nowrap}
+.big{top:236px;font:700 140px/1 Oswald;text-transform:uppercase;color:#141a20}
+.big span{color:#0f7c8c}
+.subt{top:384px;font:700 34px Montserrat;color:#3d5563}
+.kpis{position:absolute;top:460px;left:70px;right:70px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.kpi{background:rgba(255,255,255,.82);border:3px solid #15202b;border-radius:22px;padding:18px 30px;height:150px;display:flex;flex-direction:column;justify-content:center}
+.kpi.gold{border:none;background:linear-gradient(135deg,#fff6e6,#f6d8a8);box-shadow:0 6px 20px rgba(200,140,40,.25)}
+.kpi b{font:800 70px/1 Montserrat;letter-spacing:-1px}
+.kpi b em{font-style:normal;color:#0f7c8c}
+.kpi small{font:600 28px/1.25 Montserrat;color:#3d5563;margin-top:8px}
+.list{position:absolute;top:812px;left:70px;right:70px}
+.list h3{font:800 32px Montserrat;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.7);border-radius:18px;padding:12px 24px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,40,60,.07)}
+.row i{font-style:normal;font-size:40px;width:56px;text-align:center}
+.row .t{flex:1;font:700 30px Montserrat}
+.row .v{font:700 26px Montserrat;color:#0f7c8c;text-align:right}
+.phone{position:absolute;border-radius:30px;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 60px rgba(10,40,60,.35);background:#1b2530}
+.phone .bar{background:#1b2530;color:#fff;font:700 30px Montserrat;padding:22px 30px 14px}
+.phone .bar small{display:block;font:500 20px Montserrat;color:#9fb0bd;margin-top:4px}
+.phone img{display:block;width:100%}
+.calls{position:absolute;right:56px;width:390px;display:flex;flex-direction:column;gap:20px}
+.call{background:rgba(255,255,255,.88);border-radius:22px;padding:20px 26px;border-left:10px solid #0f7c8c;box-shadow:0 8px 24px rgba(10,40,60,.12)}
+.call.gold{border-left-color:#e0a33a;background:linear-gradient(135deg,#fff8ec,#f8dfb5)}
+.call b{display:block;font:800 52px/1.05 Montserrat;letter-spacing:-1px}
+.call small{display:block;font:600 24px/1.3 Montserrat;color:#3d5563;margin-top:6px}
+.foot{position:absolute;bottom:34px;left:0;right:0;text-align:center;font:400 84px 'Great Vibes',cursive;color:rgba(20,32,43,.75)}
+.cta-h{position:absolute;top:190px;left:70px;white-space:nowrap;font:700 104px/1.04 Oswald;text-transform:uppercase}
+.cta-h span{color:#0f7c8c}
+.cta-p{position:absolute;top:545px;left:70px;width:580px;font:600 32px/1.4 Montserrat;color:#2c4350}
+.cta-p b{color:#15202b}
+.btn{position:absolute;top:840px;left:70px;background:#0f7c8c;color:#fff;font:800 32px Montserrat;padding:24px 36px;border-radius:60px;box-shadow:0 14px 30px rgba(15,124,140,.35)}
+.btn2{position:absolute;top:1010px;left:70px;font:700 30px Montserrat;color:#3d5563}
+
+body{height:auto;overflow:visible}
+.post{margin-bottom:20px}
+</style></head><body>
+<div class="post" id="s1">
+ <svg class="tooth" style="left:-60px;top:620px;width:360px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <svg class="tooth" style="right:-40px;top:130px;width:260px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <div class="coin c1"></div><div class="coin c2"></div>
+
+ <div class="author"><img src="avatar.jpg"><div><div class="h">@_tahm1n</div><div class="n">Ибинжан Тахмина</div><div class="r">Таргетолог</div></div></div>
+ <div class="page">1/5</div>
+ <div class="niche">Ниша</div>
+ <div class="title">Стоматология</div>
+ <div class="sub">клиника <span>«ROOT» by Sailau</span></div>
+ <div class="stats"><div class="l">1 айда <b>248</b> лид</div><div class="r"><small>Лид бағасы</small><strong>2,78$</strong></div></div>
+ <div class="card"><img src="shot.png"></div>
+ <img class="person" src="person.png">
+ <div class="sign">Tahmina Ibinzhan</div>
+</div>
+<div class="post" id="s2"><svg class="tooth" style="left:-60px;top:700px;width:340px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <svg class="tooth" style="right:-40px;top:140px;width:250px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <div class="coin c1"></div>
+ <div class="author"><img src="avatar.jpg"><div><div class="h">@_tahm1n</div><div class="n">Ибинжан Тахмина</div><div class="r">Таргетолог</div></div></div>
+ <div class="page">2/5</div>
+ <div class="pill">Кейс · «ROOT» by Sailau</div>
+ <div class="mid big">Нәтиже</div>
+ <div class="mid subt">Қазан – қараша, Instagram / Facebook жарнамасы</div>
+ <div class="kpis">
+  <div class="kpi"><b><em>248</em></b><small>лид (WhatsApp / Direct)</small></div>
+  <div class="kpi gold"><b>2,78$</b><small>бір лидтің орташа бағасы</small></div>
+  <div class="kpi"><b>690$</b><small>жалпы жарнама бюджеті</small></div>
+  <div class="kpi"><b><em>2,3</em> мың</b><small>профильге кіру · 0,04$</small></div>
+ </div>
+ <div class="list"><h3>Қандай жарнамалар іске қосылды:</h3>
+  <div class="row"><i>🦷</i><div class="t">Имплантация</div><div class="v">3 кампания<br>2,21–2,95$ / хат</div></div>
+  <div class="row"><i>😁</i><div class="t">Жалпы стоматология</div><div class="v">121 хат<br>1,94$ / хат</div></div>
+  <div class="row"><i>🏷️</i><div class="t">Жеңілдік акциялары −20%</div><div class="v">2 кампания<br>2,57–3,21$ / хат</div></div>
+  <div class="row"><i>👀</i><div class="t">Профильге трафик</div><div class="v">2,3 мың кіру<br>0,04$ / кіру</div></div>
+ </div></div>
+<div class="post" id="s3"><svg class="tooth" style="left:-60px;top:700px;width:340px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <svg class="tooth" style="right:-40px;top:140px;width:250px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <div class="coin c1"></div>
+ <div class="author"><img src="avatar.jpg"><div><div class="h">@_tahm1n</div><div class="n">Ибинжан Тахмина</div><div class="r">Таргетолог</div></div></div>
+ <div class="page">3/5</div>
+ <div class="pill">Жарнама кабинеті</div>
+ <div class="mid big">Қазан</div>
+ <div class="phone" style="left:56px;top:420px;width:560px"><div class="bar">Root By Sailau<small>09.10 – 30.10</small></div><img src="ads1.png"></div>
+ <div class="calls" style="top:440px">
+  <div class="call gold"><b>121 хат</b><small>Стоматология<br>1,94$ / хат — ең арзан лид</small></div>
+  <div class="call"><b>2,3 мың</b><small>профильге кіру<br>0,04$ / кіру</small></div>
+  <div class="call"><b>14 хат</b><small>Имплант<br>2,21$ / хат</small></div>
+ </div>
+</div>
+<div class="post" id="s4"><svg class="tooth" style="left:-60px;top:700px;width:340px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <svg class="tooth" style="right:-40px;top:140px;width:250px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <div class="coin c1"></div>
+ <div class="author"><img src="avatar.jpg"><div><div class="h">@_tahm1n</div><div class="n">Ибинжан Тахмина</div><div class="r">Таргетолог</div></div></div>
+ <div class="page">4/5</div>
+ <div class="pill">Жарнама кабинеті</div>
+ <div class="mid big">Қараша</div>
+ <div class="phone" style="left:56px;top:410px;width:500px"><div class="bar">Root By Sailau<small>02.11 – 21.11</small></div><img src="ads2.png"></div>
+ <div class="calls" style="top:430px;width:420px">
+  <div class="call gold"><b>45 хат</b><small>Емдеу −20% акциясы<br>2,57$ / хат</small></div>
+  <div class="call"><b>36 хат</b><small>Имплант<br>2,95$ / хат</small></div>
+  <div class="call"><b>22 хат</b><small>Имплант<br>2,82$ / хат</small></div>
+  <div class="call"><b>14 хат</b><small>Жалпы жеңілдіктер<br>3,21$ / хат</small></div>
+ </div></div>
+<div class="post" id="s5"><svg class="tooth" style="left:-60px;top:700px;width:340px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <svg class="tooth" style="right:-40px;top:140px;width:250px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <div class="coin c1"></div>
+ <div class="author"><img src="avatar.jpg"><div><div class="h">@_tahm1n</div><div class="n">Ибинжан Тахмина</div><div class="r">Таргетолог</div></div></div>
+ <div class="page">5/5</div>
+ <div class="coin c2"></div>
+ <div class="cta-h">Келесі кейс —<br><span>сіздің<br>бизнесіңіз</span></div>
+ <div class="cta-p">Клиенттер ағынын арттырғыңыз келе ме? Директке <b>«ТАРГЕТ»</b> деп жазыңыз — бизнесіңізге сай жарнама стратегиясын ұсынамын.</div>
+ <div class="btn">Директке жаз 👉 @_tahm1n</div>
+ <img class="person" src="person.png">
+ <div class="sign">Tahmina Ibinzhan</div></div>
+</body></html>
