@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@500;600;700;800&family=Great+Vibes&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Montserrat,sans-serif;color:#15202b}
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;
+ background:radial-gradient(900px 600px at 80% 75%,#cfe9ef 0%,transparent 70%),
+            radial-gradient(700px 500px at 10% 10%,#e6f3fb 0%,transparent 70%),
+            linear-gradient(180deg,#f7fbfd 0%,#e9f4f8 55%,#d9ecf2 100%)}
+.tooth{position:absolute;opacity:.07}
+.coin{position:absolute;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff3c4 0%,#f4c55a 30%,#d99a1f 65%,#a86d0c 100%);
+ box-shadow:inset -10px -12px 20px rgba(120,70,0,.45),inset 8px 8px 14px rgba(255,255,255,.5)}
+.coin::after{content:"$";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font:800 60% Montserrat;color:rgba(140,85,5,.55)}
+.c1{width:190px;height:190px;left:-70px;top:-40px;filter:blur(5px);font-size:150px}
+.c2{width:170px;height:170px;right:-55px;bottom:330px;filter:blur(4px);font-size:130px}
+.c3{width:90px;height:90px;right:250px;top:380px;filter:blur(2px);font-size:70px;opacity:.9}
+.author{position:absolute;top:44px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px}
+.author img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.author .h{font-size:15px;font-weight:600;color:#56707e}
+.author .n{font-size:26px;font-weight:800;line-height:1.15}
+.author .r{font-size:16px;font-weight:600;color:#405866}
+.page{position:absolute;top:56px;right:46px;background:#64727a;color:#fff;font:600 26px Montserrat;padding:10px 22px;border-radius:30px;opacity:.85}
+.niche{position:absolute;top:168px;left:50%;transform:translateX(-50%);border:2.5px solid #15202b;border-radius:12px;
+ padding:6px 56px;font:600 40px Montserrat;background:rgba(255,255,255,.55)}
+.title{position:absolute;top:236px;left:0;right:0;text-align:center;font:700 150px/1 Oswald;letter-spacing:-1px;text-transform:uppercase;color:#141a20}
+.sub{position:absolute;top:394px;left:0;right:0;text-align:center;font:700 40px Montserrat;color:#3d5563;letter-spacing:.5px}
+.sub span{color:#0f7c8c;font-weight:800}
+.stats{position:absolute;top:470px;left:70px;right:70px;height:140px;display:flex;border:3px solid #15202b;border-radius:22px;background:rgba(255,255,255,.75)}
+.stats .l{flex:1.1;display:flex;align-items:center;justify-content:center;font:700 58px Montserrat;letter-spacing:-1px}
+.stats .l b{color:#0f7c8c;font-weight:800;margin:0 14px}
+.stats .r{flex:.9;margin:-3px -3px -3px 0;border-radius:20px;background:linear-gradient(135deg,#fff6e6,#f6d8a8);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(200,140,40,.25)}
+.stats .r small{font:600 40px/1.1 Montserrat}
+.stats .r strong{font:800 56px/1.1 Montserrat}
+.card{position:absolute;left:64px;top:668px;width:640px;border-radius:26px;overflow:hidden;background:#0c0f14;
+ box-shadow:0 24px 60px rgba(10,40,60,.35);border:6px solid #fff}
+.card img{display:block;width:100%}
+.person{position:absolute;right:-60px;bottom:-300px;height:1100px;filter:drop-shadow(0 20px 30px rgba(10,40,60,.25));-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%)}
+.sign{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:400 130px 'Great Vibes',cursive;color:rgba(20,32,43,.82);
+ text-shadow:0 2px 0 rgba(255,255,255,.7)}
+</style></head><body>
+<div class="post">
+ <svg class="tooth" style="left:-60px;top:620px;width:360px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <svg class="tooth" style="right:-40px;top:130px;width:260px" viewBox="0 0 100 110"><path d="M50 14C40 4 18 4 12 20c-6 16 2 34 8 46 5 10 4 38 14 40 9 2 8-30 16-30s7 32 16 30c10-2 9-30 14-40 6-12 14-30 8-46C82 4 60 4 50 14z" fill="#0f7c8c"/></svg>
+ <div class="coin c1"></div><div class="coin c2"></div>
+
+ <div class="author"><img src="avatar.jpg"><div><div class="h">@_tahm1n</div><div class="n">Ибинжан Тахмина</div><div class="r">Таргетолог</div></div></div>
+ <div class="page">1/5</div>
+ <div class="niche">Ниша</div>
+ <div class="title">Стоматология</div>
+ <div class="sub">клиника <span>«ROOT» by Sailau</span></div>
+ <div class="stats"><div class="l">1 айда <b>248</b> лид</div><div class="r"><small>Лид бағасы</small><strong>2,78$</strong></div></div>
+ <div class="card"><img src="shot.png"></div>
+ <img class="person" src="person.png">
+ <div class="sign">Tahmina Ibinzhan</div>
+</div>
+</body></html>
