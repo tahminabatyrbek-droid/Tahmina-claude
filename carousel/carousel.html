@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Playfair";src:url(fonts/Playfair.ttf);font-weight:400 900}
+@font-face{font-family:"Montserrat";src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:"BadScript";src:url(fonts/BadScript.ttf)}
+:root{
+  --bg:#F7EDCC; --bg2:#F1E2B5; --navy:#14264B; --accent:#C9623A; --muted:#4A5675;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{
+  width:1080px;height:1350px;position:relative;overflow:hidden;
+  background:var(--bg);color:var(--navy);
+  font-family:"Montserrat",sans-serif;font-weight:500;
+  padding:140px 96px 170px;display:flex;flex-direction:column;justify-content:center;
+}
+/* decorative */
+.slide::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,var(--bg2) 0%,rgba(241,226,181,0) 70%);right:-220px;top:-220px}
+.frame{position:absolute;inset:36px;border:2px solid rgba(20,38,75,.14);border-radius:28px;pointer-events:none}
+.top{position:absolute;top:66px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;
+  font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.top .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:12px;vertical-align:middle}
+.bottom{position:absolute;bottom:72px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center}
+.progress{display:flex;gap:10px}
+.progress i{width:34px;height:6px;border-radius:3px;background:rgba(20,38,75,.18)}
+.progress i.on{background:var(--accent);width:64px}
+.swipe{font-weight:800;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:14px}
+.swipe b{display:inline-flex;width:54px;height:54px;border-radius:50%;background:var(--navy);color:var(--bg);align-items:center;justify-content:center;font-size:26px}
+
+.script{font-family:"BadScript",cursive;color:var(--accent);font-size:64px;line-height:1;position:relative}
+h1,h2{font-family:"Playfair",serif;font-weight:900;color:var(--navy);position:relative}
+h2{font-size:82px;line-height:1.04;letter-spacing:-.01em;margin:14px 0 36px}
+.num{font-family:"Playfair",serif;font-weight:900;font-size:640px;line-height:.8;color:var(--accent);
+  position:absolute;right:50px;bottom:150px;opacity:.09}
+p{font-size:34px;line-height:1.42;position:relative}
+.slide>*{flex-shrink:0}
+p + p{margin-top:26px}
+.hl{color:var(--accent);font-weight:800}
+strong{font-weight:800}
+ul{list-style:none;position:relative;margin:22px 0}
+li{font-size:33px;line-height:1.35;padding:14px 0 14px 62px;position:relative;font-weight:600}
+li::before{content:"";position:absolute;left:0;top:17px;width:38px;height:38px;border-radius:50%;
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23F7EDCC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+ul.q li::before{background:var(--navy);content:"?";color:var(--bg);font-family:"Playfair";font-weight:900;font-size:24px;
+  display:flex;align-items:center;justify-content:center}
+.box{background:var(--navy);color:var(--bg);border-radius:26px;padding:34px 40px;position:relative;margin-top:48px}
+.box p{font-size:32px;line-height:1.42}
+.box .hl{color:#F2A97F}
+.quote{border-left:6px solid var(--accent);padding:6px 0 6px 30px;font-style:italic;font-weight:600;font-size:33px;line-height:1.45;position:relative;margin:6px 0 28px}
+
+.dense h2{font-size:74px;margin-bottom:28px}
+.dense p{font-size:31px}
+.dense p + p{margin-top:20px}
+.dense li{font-size:30px;padding:10px 0 10px 58px}
+.dense li::before{top:12px;width:35px;height:35px}
+.dense .quote{font-size:31px;margin-bottom:20px}
+.dense ul{margin:16px 0}
+.dense .box{margin-top:32px;padding:30px 38px}
+.dense .box p{font-size:30px}
+/* slide 1 */
+.s1 h1{font-size:108px;line-height:1.05;letter-spacing:-.015em;margin-top:18px}
+.s1 h1 .five{color:var(--accent);font-size:190px;line-height:.5;vertical-align:-14px}
+.s1 h1 .u{background:linear-gradient(transparent 62%,rgba(201,98,58,.28) 62%)}
+.s1 .script{font-size:104px;margin-top:-20px}
+.s1 .box{margin-top:64px}
+/* slide 7 */
+.s7{background:var(--navy);color:var(--bg)}
+.s7::before{background:radial-gradient(circle,rgba(201,98,58,.35) 0%,rgba(201,98,58,0) 70%)}
+.s7 .frame{border-color:rgba(247,237,204,.18)}
+.s7 .top{color:rgba(247,237,204,.6)}
+.s7 h2{color:var(--bg)}
+.s7 p{color:rgba(247,237,204,.92)}
+.s7 .progress i{background:rgba(247,237,204,.2)}
+.s7 .progress i.on{background:var(--accent)}
+.cta{margin-top:56px;background:var(--bg);color:var(--navy);border-radius:30px;padding:40px 44px;position:relative;text-align:center}
+.cta .script{font-size:58px}
+.cta .word{display:inline-block;margin:16px 0 6px;font-family:"Montserrat";font-weight:900;font-size:84px;letter-spacing:.08em;
+  color:var(--bg);background:var(--accent);padding:10px 46px 14px;border-radius:20px}
+.cta .sub{font-size:28px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide s1" id="s1">
+  <div class="frame"></div>
+  <div class="top"><span><span class="dot"></span>Таргет · Кеңес</span><span>01 / 07</span></div>
+  <div class="script">Кәсіпкер,</div>
+  <h1>таргетолог таңдағанда мына <span class="five">5</span> нәрсеге <span class="u">міндетті түрде</span> мән беріңіз!</h1>
+  <div class="box">
+    <p>Өйткені жақсы таргетолог <span class="hl">тек жарнама қосып бермейді.</span> Ол сіздің бизнесіңіздің нәтижесіне де бейжай қарамауы керек.</p>
+  </div>
+  <div class="bottom"><div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+</section>
+
+<!-- 2 -->
+<section class="slide dense" id="s2">
+  <div class="frame"></div><div class="num">1</div>
+  <div class="top"><span><span class="dot"></span>Таргетолог таңдау</span><span>02 / 07</span></div>
+  <div class="script">1-қадам</div>
+  <h2>Ең алдымен бизнесіңізді зерттей ме?</h2>
+  <p>Егер таргетолог сөйлесе сала:</p>
+  <div class="quote">«Қанша бюджет бар? Жарнаманы қашан қосамыз?»</div>
+  <p>деп бастаса — <span class="hl">ойланыңыз.</span> Жақсы маман алдымен сұрайды:</p>
+  <ul>
+    <li>Қандай бизнеспен айналысатыныңызды</li>
+    <li>Қазіргі сатылым жағдайыңызды</li>
+    <li>Қандай клиенттер келіп жатқанын</li>
+    <li>Жарнамадан қандай нәтиже күтетініңізді</li>
+  </ul>
+  <div class="box"><p>Әр бизнестің жағдайы әртүрлі. <span class="hl">Бизнесіңізді түсінбей,</span> дұрыс жарнама жасау қиын.</p></div>
+  <div class="bottom"><div class="progress"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="frame"></div><div class="num">2</div>
+  <div class="top"><span><span class="dot"></span>Таргетолог таңдау</span><span>03 / 07</span></div>
+  <div class="script">2-қадам</div>
+  <h2>Құр уәде бермей ме?</h2>
+  <div class="quote">«Бір айда 40 клиент алып келемін»<br>«Күніне 30 заявка болады»<br>«Сатылымыңызды 10 миллионға жеткіземін»</div>
+  <p>Мұндай уәделерге <span class="hl">бірден сене бермеңіз.</span></p>
+  <p>Таргетолог жарнаманы басқара алады, бірақ клиенттің міндетті түрде сатып алатынына <strong>кепілдік бере алмайды.</strong></p>
+  <div class="box"><p>Нормальный маман бос уәде бермейді. Ол алдымен <span class="hl">бизнесіңізді зерттеп,</span> мүмкіндіктерді түсіндіріп, <span class="hl">нақты жоспар</span> ұсынады.</p></div>
+  <div class="bottom"><div class="progress"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+  <div class="frame"></div><div class="num">3</div>
+  <div class="top"><span><span class="dot"></span>Таргетолог таңдау</span><span>04 / 07</span></div>
+  <div class="script">3-қадам</div>
+  <h2>Күнделікті есеп беріп отыра ма?</h2>
+  <p>Сіз жарнамаға ақша құйып отырсыз. Сондықтан оның <span class="hl">қайда және қалай</span> жұмсалып жатқанын білуіңіз керек.</p>
+  <ul class="q">
+    <li>Бүгін қанша адам жазды?</li>
+    <li>Жарнамаға қанша ақша жұмсалды?</li>
+    <li>Бір лидтің бағасы қанша?</li>
+    <li>Қай жарнама жақсы нәтиже беріп жатыр?</li>
+  </ul>
+  <div class="box"><p>Күнделікті есеп — міндетті түрде үлкен PDF отчет емес. Ең бастысы — <span class="hl">сіз жарнаманың жағдайынан хабардар болуыңыз керек.</span></p></div>
+  <div class="bottom"><div class="progress"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide dense" id="s5">
+  <div class="frame"></div><div class="num">4</div>
+  <div class="top"><span><span class="dot"></span>Таргетолог таңдау</span><span>05 / 07</span></div>
+  <div class="script">4-қадам</div>
+  <h2>Сатылымыңызды бақылап отыра ма?</h2>
+  <p>Тек заявка жинау жеткіліксіз. Мысалы, жарнамадан <span class="hl">50 адам жазды,</span> бірақ <span class="hl">2-еуі ғана</span> сатып алды.</p>
+  <p>Жақсы маман «Мен өз жұмысымды жасадым, лидтер келді» деп отырмайды. Ол сізден сұрайды:</p>
+  <ul class="q">
+    <li>Қанша адам сатып алды?</li>
+    <li>Қаншасы ойланып жүр?</li>
+    <li>Қаншасы мүлдем қызықпады?</li>
+    <li>Клиенттер не себепті сатып алмай жатыр?</li>
+  </ul>
+  <div class="box"><p>Жарнаманың нәтижесін тек заявка санымен емес, <span class="hl">сатылыммен де</span> бағалау қажет.</p></div>
+  <div class="bottom"><div class="progress"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6">
+  <div class="frame"></div><div class="num">5</div>
+  <div class="top"><span><span class="dot"></span>Таргетолог таңдау</span><span>06 / 07</span></div>
+  <div class="script">5-қадам</div>
+  <h2>Жаңа идеялар ұсына ала ма?</h2>
+  <p>Нәтиже болмаса, жақсы таргетолог бір ғана жарнаманы айналдырып қоймайды. <span class="hl">Басқа жолдарды ұсынады:</span></p>
+  <ul>
+    <li>Блог арқылы клиенттің сенімін арттыру</li>
+    <li>Жаңа видео форматтарын түсіру</li>
+    <li>Басқа ұсыныспен жарнама жасау</li>
+    <li>Жаңа аудиторияны сынап көру</li>
+    <li>Бұрынғы клиенттерге қайта ұсыныс жасау</li>
+  </ul>
+  <div class="box"><p>Кейде мәселе жарнамада емес, <span class="hl">ұсыныста немесе парақшаның өзінде</span> болуы мүмкін.</p></div>
+  <div class="bottom"><div class="progress"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+</section>
+
+<!-- 7 -->
+<section class="slide s7" id="s7">
+  <div class="frame"></div>
+  <div class="top"><span><span class="dot"></span>Қорытынды</span><span>07 / 07</span></div>
+  <h2>Тек қызмет бағасына қарамаңыз.</h2>
+  <p>Бизнесіңізді <span class="hl" style="color:#F2A97F">зерттейтін</span>, нәтижені <span class="hl" style="color:#F2A97F">бақылайтын</span> және қажет кезде <span class="hl" style="color:#F2A97F">жаңа шешім</span> ұсына алатын маманды таңдаңыз.</p>
+  <p>Ал егер сізге анализ жасап, стратегия құрып, <strong>Instagram</strong> және <strong>TikTok</strong> арқылы клиент тартуға көмектесетін таргетолог керек болса —</p>
+  <div class="cta">
+    <div class="script">Маған Direct-ке жазыңыз</div>
+    <div class="word">ТАРГЕТ</div>
+    <div class="sub">деген бір сөзді жазсаңыз жеткілікті ✦</div>
+  </div>
+  <div class="bottom"><div class="progress"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="swipe" style="color:var(--bg)">Сақтап қойыңыз <b style="background:var(--accent)">★</b></div></div>
+</section>
+
+</body>
+</html>
