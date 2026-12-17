@@ -46,11 +46,19 @@ ul.q li::before{background:transparent;border:1.8px solid var(--green);content:"
 .dense .quote{font-size:30px;margin-bottom:20px}.dense ul{margin:14px 0}
 .dense .box{margin-top:30px;padding:28px 38px}.dense .box p{font-size:29px}
 /* slide 1 */
-.s1 h1{font-size:104px;line-height:1.0}
-.s1 h1.l2{font-size:84px;line-height:1.04}
-.s1 .script{font-size:124px;margin:-6px 0 -6px 120px}
-.s1 .five{display:inline-block;border:5px solid var(--green);border-radius:50%;width:1.15em;height:1.15em;line-height:1.08em;text-align:center;font-size:.92em}
-.s1 .box{margin-top:70px}
+.s1{justify-content:center;padding-top:150px}
+.s1 .photo{position:absolute;bottom:0;right:-250px;height:1140px;z-index:0}
+.s1 .top,.s1 .bottom{z-index:3}
+.s1 .col{position:relative;z-index:2;width:500px}
+.s1 h1{font-size:76px;line-height:1.0}
+.s1 h1.l2{font-size:70px;line-height:1.04}
+.s1 .script{font-size:96px;margin:-4px 0 0 30px}
+.s1 .five{display:inline-block;border:4px solid var(--green);border-radius:50%;width:1.12em;height:1.12em;line-height:1.06em;text-align:center;font-size:.9em}
+.s1 .sub{font-size:26px;line-height:1.45;margin-top:40px;width:390px;color:var(--muted)}
+.s1 .sub b{color:var(--ink);font-weight:800}
+.s1 .bottom{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.s1 .bottom::before{color:var(--muted);text-shadow:none}
+.s1 .swipe::after{background:#fff}.s1 .swipe b{border-color:#fff}
 /* slide 7 */
 .s7 h2{font-size:70px}
 .cta{margin-top:56px;background:var(--green);color:#fff;border-radius:26px;padding:44px 44px 40px;text-align:center}
@@ -63,15 +71,15 @@ ul.q li::before{background:transparent;border:1.8px solid var(--green);content:"
 
 <!-- 1 -->
 <section class="slide s1" id="s1">
-  <div class="frame"></div>
+  <img class="photo" src="photo.png" alt="">
   <div class="top"><span>Таргетолог таңдау</span><span>Кәсіпкерлерге кеңес</span></div>
-  <h1>Кәсіпкер,<br>таргетолог</h1>
-  <div class="script">таңдағанда</div>
-  <h1 class="l2">мына <span class="five">5</span> нәрсеге<br>міндетті түрде<br>мән беріңіз!</h1>
-  <div class="box">
-    <p>Өйткені жақсы таргетолог <span class="hl">тек жарнама қосып бермейді.</span> Ол сіздің бизнесіңіздің нәтижесіне де бейжай қарамауы керек.</p>
+  <div class="col">
+    <h1>Кәсіпкер,<br>таргетолог</h1>
+    <div class="script">таңдағанда</div>
+    <h1 class="l2">мына <span class="five">5</span><br>нәрсеге<br>міндетті<br>түрде мән<br>беріңіз!</h1>
+    <p class="sub">Өйткені жақсы таргетолог <b>тек жарнама қосып бермейді.</b> Ол бизнесіңіздің нәтижесіне де бейжай қарамауы керек.</p>
   </div>
-  <div class="bottom" data-l="01 / 07 · таргет және маркетинг туралы"><div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="swipe">Әрі қарай <b>→</b></div></div>
+  <div class="bottom" data-l="01 / 07"><div class="swipe">→ <b>→</b></div></div>
 </section>
 
 <!-- 2 -->
